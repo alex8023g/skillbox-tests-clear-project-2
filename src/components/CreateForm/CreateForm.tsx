@@ -1,10 +1,10 @@
-import { ChangeEvent, FormEvent } from "react";
-import { DOUGHS, INGREDIENTS, SIZES } from "../../constants";
-import { TDough, TSize } from "../../types/pizza";
+import { ChangeEvent, FormEvent } from 'react';
+import { DOUGHS, INGREDIENTS, SIZES } from '../../constants';
+import { TDough, TSize } from '../../types/pizza';
 
 import './styles.css';
 
-interface IProps {
+export interface IProps {
   name: string;
   size: TSize;
   dough: TDough;
@@ -31,56 +31,68 @@ export const CreateForm = ({
 }: IProps) => {
   return (
     <form onSubmit={onCreate}>
-      <div className="form-line">
+      <div className='form-line'>
         <label>
           Название:
-          <input data-testid="NameInput" onChange={handleNameChange} value={name} type="text" />
+          <input
+            data-testid='NameInput'
+            onChange={handleNameChange}
+            value={name}
+            type='text'
+          />
         </label>
-        
       </div>
 
-      <div className="form-line">
+      <div className='form-line'>
         <label>
           Тесто:
           <select onChange={handleDough} value={dough}>
-            {
-              DOUGHS.map((type, idx) => (
-                <option key={idx} value={type}>{type}</option>
-              ))
-            }
+            {DOUGHS.map((type, idx) => (
+              <option key={idx} value={type}>
+                {type}
+              </option>
+            ))}
           </select>
         </label>
       </div>
 
-      <div className="form-line">
+      <div className='form-line'>
         <label>
           Размер:
           <select onChange={handleSize} value={size}>
-            {
-              SIZES.map((type, idx) => (
-                <option key={idx} value={type}>{type}</option>
-              ))
-            }
+            {SIZES.map((type, idx) => (
+              <option key={idx} value={type}>
+                {type}
+              </option>
+            ))}
           </select>
         </label>
       </div>
 
-      <div className="form-line">
+      <div className='form-line'>
         <label>
           Ингредиенты:
           <select onChange={handleIngredients} multiple value={ingredientsIds}>
-            {
-              INGREDIENTS.map((ingredient, idx) => (
-                <option key={idx} value={ingredient.id}>{`${ingredient.name} (ккал ${ingredient.kcal})`}</option>
-              ))
-            }
+            {INGREDIENTS.map((ingredient, idx) => (
+              <option
+                key={idx}
+                value={ingredient.id}
+              >{`${ingredient.name} (ккал ${ingredient.kcal})`}</option>
+            ))}
           </select>
         </label>
       </div>
 
-      <div className="form-line">
-        <button data-testid="CreateButton" type="submit" className="create-button">Создать</button>
+      <div className='form-line'>
+        <button
+          data-testid='CreateButton'
+          disabled={disabled}
+          type='submit'
+          className='create-button'
+        >
+          Создать
+        </button>
       </div>
-    </form>  
-  )
+    </form>
+  );
 };
